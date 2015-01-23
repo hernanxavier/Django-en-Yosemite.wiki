@@ -19,3 +19,20 @@ Para instalar virtualenv: pip install virtualenv
 Luego de crear un entorno virtual y activarlo, debemos instalar las diferentes dependencias por ejemplo:
 pip install psycopg2
 
+**Instalar PostgreSQL:**
+brew install postgresql
+
+Para tener postgresql inicio launchd al iniciar la sesión:
+ln -sfv /usr/local/opt/postgresql/*plist ~/Library/LaunchAgents
+
+Luego de cargar postgres:
+launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist
+
+Para corre la base de datos:
+pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start &
+Crear un usuario en Postgres:
+createuser --no-createrole --createdb --pwprompt UsuarioConElMismoNombreDeMacOSX
+
+Instalar PgAdminIII:
+Descargar dmg desde [aquí](http://www.pgadmin.org/download/macosx.php)
+
